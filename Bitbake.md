@@ -1,0 +1,10 @@
+bitbake首先在当前目录查找conf/bblayers.conf文件，该文件需要定义BBLAYERS变量，是一个以空格分隔的layer列表。
+对于此列表中的每个目录，定位并解析其中的conf/layer.conf文件，并将LAYERDIR变量设置为该目录，表示一个层的根目录。
+（该文件主要是为了定义BBPATH和BBFILES，如果没有该文件，则认为这两个变量已经在环境变量中定义了，layer并不是必要的）
+
+如果没有定义BBPATH变量，到这里就结束了，执行bitbake没有任何输出（老的版本可能会提示没有定义BBPATH和BBFILES）
+如果定义了BBPATH变量，则bitbake从该变量指定的路径中读取conf/bitbake.conf，该文件需要定义B，CACHE，STAMP等变量;
+再从BBPATH指定的位置读取classes/bbclass，该文件需要用addtask添加默认需要启用的任务，所有的recips都会从它继承。
+同时需要定义BBFILES变量，该变量包含所有的bb和bbappend文件，接下来bitbake会解析这些文件。
+（BBPATH和BBFILES可能通过环境变量定义）
+
